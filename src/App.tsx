@@ -1,38 +1,39 @@
-import Footer from "@/components/Footer/Footer";
-import Navbar from "@/components/Navbar/Navbar";
-import "@/styles/App.scss";
-import "@/styles/crypto-table.scss";
-
-import { Route, Routes } from "react-router-dom";
+import Footer from "@/components/ApplicationShell/Footer";
+import Nav from "@/components/ApplicationShell/Nav";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import { useCryptoData } from "@/hooks/useCryptoData";
-import Cryptos from "@/pages/CryptosPage/CryptosPage";
-import Portfolio from "@/pages/PortfolioPage/PortfolioPage";
-import Widgets from "@/pages/WidgetsPage/WidgetsPage";
+import Cryptos from "@/pages/CryptosPage";
+import Portfolio from "@/pages/PortfolioPage";
+import Widgets from "@/pages/WidgetsPage";
+import "@/styles/App.scss";
+import { Route, Routes } from "react-router-dom";
 
 function App() {
   const { cryptos, globalData, trending, cryptoList } = useCryptoData();
 
   return (
-    <div className="App">
-      <Navbar globalData={globalData} cryptoList={cryptoList} />
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <div className="App bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+        <Nav globalData={globalData} cryptoList={cryptoList} />
 
-      <Routes>
-        <Route path="/" element={<Cryptos cryptos={cryptos} />} />
-        <Route path="/portfolio" element={<Portfolio cryptos={cryptos} />} />
-        <Route
-          path="/widgets"
-          element={
-            <Widgets
-              cryptos={cryptos}
-              globalData={globalData}
-              trending={trending}
-            />
-          }
-        />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Cryptos cryptos={cryptos} />} />
+          <Route path="/portfolio" element={<Portfolio cryptos={cryptos} />} />
+          <Route
+            path="/widgets"
+            element={
+              <Widgets
+                cryptos={cryptos}
+                globalData={globalData}
+                trending={trending}
+              />
+            }
+          />
+        </Routes>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </ThemeProvider>
   );
 }
 
